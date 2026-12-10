@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <h2>Student registration form</h2>
+
+    <form onsubmit="return validationForm();">Username:<br />
+        <input type="text" id="username" />
+        <p id="userError" class="error"></p>
+
+        password:<br />
+        <input type="passward" id="passward" />
+        <p id="passError" class="error"></p>
+
+        Email:<br />
+        <input type="text" id="email" />
+        <p id="emailError" class="error"></p>
+
+        <button type="submit">Register</button>
+        </form>
+
+        <p id="result"></p>
+</body>
+</html>
