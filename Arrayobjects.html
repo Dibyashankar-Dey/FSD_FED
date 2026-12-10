@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods</title>
+</head>
+<body>
+    <h2>Student Information</h2>
+
+    <h3>1. All Students</h3>
+    <p id="all"></p>
+
+    <h3>2. Students Scored Above 75</h3>
+    <p id="filtered"></p>
+
+    <h3>3. Student Names</h3>
+    <p id="mapped"></p>
+
+    <h3>4. Total Marks</h3>
+    <p id="total"></p>
+
+    <h3>5. Average Marks</h3>
+    <p id="average"></p>
+
+    <script>
+        const students = [
+            { id: 1, name: "Gudu", marks: 55 },
+            { id: 2, name: "Dasa", marks: 85 },
+            { id: 3, name: "Nabin", marks: 87 },
+            { id: 4, name: "raj", marks: 65 }
+        ];
+
+        // 1. All students
+        document.getElementById("all").innerHTML = students
+            .map(s => `${s.name} - ${s.marks}`)
+            .join("<br>");
+
+        // 2. Students scored above 75
+        const filteredStudents = students.filter(s => s.marks > 75);
+        document.getElementById("filtered").innerHTML = filteredStudents
+            .map(s => s.name)
+            .join("<br>");
+
+        // 3. Student names
+        const studentNames = students.map(s => s.name);
+        document.getElementById("mapped").innerHTML = studentNames.join("<br>");
+
+        // 4. Total marks
+        const totalMarks = students.reduce((sum, s) => sum + s.marks, 0);
+        document.getElementById("total").innerHTML = totalMarks;
+
+        // 5. Average marks
+        const averageMarks = totalMarks / students.length;
+        document.getElementById("average").innerHTML = averageMarks;
+    </script>
+</body>
+</html>
